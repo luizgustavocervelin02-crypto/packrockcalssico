@@ -186,11 +186,10 @@ body {
   line-height: 1.55;
 }
 
-/* HERO OFFICIAL PRODUCT MOCKUP (16:9 PROPORTIONAL ASPECT RATIO) */
+/* HERO OFFICIAL PRODUCT MOCKUP (UNFORCED ASPECT RATIO, 100% UNCROPPED VISIBILITY) */
 .hero-mockup-wrapper {
-  max-width: 880px;
+  max-width: 900px;
   width: 100%;
-  aspect-ratio: 16 / 9;
   margin: 0 auto 1.8rem;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -201,9 +200,9 @@ body {
 
 .hero-mockup-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
+  object-fit: contain;
 }
 
 /* CTA & Bullets Center */
