@@ -1,10 +1,10 @@
 /* ==========================================================================
-   ROCK CLASSICS - Dynamic Client Scripts & Meta Pixel Checkout Tracking
+   ROCK CLASSICS - Client Script with CTA Smooth Scroll & Upgrade Popup Logic
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 1. DYNAMIC TODAY DATE IN PORTUGUESE (EX: "06 de agosto")
+  // 1. DYNAMIC TODAY DATE IN PORTUGUESE (EX: "07 de agosto")
   const dateElement = document.getElementById('current-date');
   if (dateElement) {
     const options = { day: '2-digit', month: 'long', year: 'numeric' };
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. META PIXEL INITIATE CHECKOUT TRACKING FUNCTION
+  // 4. META PIXEL INITIATE CHECKOUT TRACKING & REDIRECT
   window.trackAndRedirect = function(url, event) {
     if (event) {
       event.preventDefault();
@@ -59,51 +59,40 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Redirect after slight delay to ensure pixel fires
+    // Redirect after slight delay
     setTimeout(() => {
       window.location.href = url;
     }, 150);
   };
 
-  // 5. ATTACH PIXEL & CHECKOUT LINKS TO ALL PURCHASE BUTTONS
+  // 5. ESSENTIAL PLAN BUTTON -> OPEN UPGRADE DECISION POPUP
   const essentialBtn = document.getElementById('btn-essential-plan');
   const recoveryPopup = document.getElementById('recovery-popup');
   const closePopupBtn = document.getElementById('close-popup-btn');
-  const secondaryPopupBtn = document.getElementById('secondary-popup-btn');
-  let popupShown = false;
 
-  // Essential Plan Button -> Trigger Recovery Downsell Popup
   if (essentialBtn && recoveryPopup) {
     essentialBtn.addEventListener('click', (e) => {
       e.preventDefault();
       recoveryPopup.style.display = 'flex';
-      popupShown = true;
     });
   }
 
-  // Close Popup Actions
   if (closePopupBtn && recoveryPopup) {
     closePopupBtn.addEventListener('click', () => {
       recoveryPopup.style.display = 'none';
     });
   }
 
-  // "Continuar com minha escolha" link inside Popup -> Go to Plano Essencial Checkout (R$ 9,90)
-  if (secondaryPopupBtn) {
-    secondaryPopupBtn.addEventListener('click', (e) => {
-      trackAndRedirect('https://pay.lowify.com.br/checkout.php?product_id=EPd7rc', e);
+  // Close popup if clicking on backdrop
+  if (recoveryPopup) {
+    recoveryPopup.addEventListener('click', (e) => {
+      if (e.target === recoveryPopup) {
+        recoveryPopup.style.display = 'none';
+      }
     });
   }
 
-  // Exit-Intent Trigger (Desktop mouseleave top)
-  document.addEventListener('mouseleave', (e) => {
-    if (e.clientY < 10 && !popupShown && recoveryPopup) {
-      recoveryPopup.style.display = 'flex';
-      popupShown = true;
-    }
-  });
-
-  // Attach InitiateCheckout event listeners to all links with data-checkout
+  // 6. ATTACH CHECKOUT TRACKING TO LINKS WITH data-checkout
   document.querySelectorAll('a[data-checkout]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const checkoutUrl = btn.getAttribute('data-checkout');
@@ -111,6 +100,19 @@ document.addEventListener('DOMContentLoaded', () => {
         trackAndRedirect(checkoutUrl, e);
       }
     });
+  });
+
+  // 7. SMOOTH SCROLL FOR ALL CTA LINKS LEADING TO #oferta
+  document.querySelectorAll('a[href="#oferta"]').forEach(link => {
+    if (link.id !== 'btn-essential-plan') {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const ofertaSec = document.getElementById('oferta');
+        if (ofertaSec) {
+          ofertaSec.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
   });
 
 });

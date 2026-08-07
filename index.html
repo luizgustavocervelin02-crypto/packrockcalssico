@@ -62,9 +62,9 @@
         </div>
       </div>
 
-      <!-- 4. CTA Button Below Video -->
+      <!-- 4. CTA Button Below Video -> Smooth Scroll to #oferta -->
       <div class="hero-cta-center">
-        <a href="https://pay.lowify.com.br/go.php?offer=wo5eh3q" data-checkout="https://pay.lowify.com.br/go.php?offer=wo5eh3q" class="btn-gold">
+        <a href="#oferta" class="btn-gold">
           QUERO MINHA COLEÇÃO DE ROCK
         </a>
 
@@ -180,9 +180,9 @@
 
       </div>
 
-      <!-- CTA 1 ESTRATÉGICO -->
+      <!-- CTA 1 ESTRATÉGICO -> Smooth Scroll to #oferta -->
       <div class="section-cta-wrap">
-        <a href="https://pay.lowify.com.br/go.php?offer=wo5eh3q" data-checkout="https://pay.lowify.com.br/go.php?offer=wo5eh3q" class="btn-gold">
+        <a href="#oferta" class="btn-gold">
           QUERO REVIVER ESSES CLÁSSICOS
         </a>
       </div>
@@ -278,9 +278,9 @@
 
       </div>
 
-      <!-- CTA 2 ESTRATÉGICO -->
+      <!-- CTA 2 ESTRATÉGICO -> Smooth Scroll to #oferta -->
       <div class="section-cta-wrap">
-        <a href="https://pay.lowify.com.br/go.php?offer=wo5eh3q" data-checkout="https://pay.lowify.com.br/go.php?offer=wo5eh3q" class="btn-gold">
+        <a href="#oferta" class="btn-gold">
           GARANTIR MINHA COLEÇÃO
         </a>
       </div>
@@ -341,7 +341,7 @@
 
       <div class="pricing-grid">
         
-        <!-- PLANO ESSENCIAL (R$ 9,90) -->
+        <!-- PLANO ESSENCIAL (R$ 9,90) -> Triggers Upgrade Popup -->
         <div class="pricing-card-clean">
           <h3 class="pricing-card-title">PLANO ESSENCIAL</h3>
           
@@ -356,12 +356,12 @@
             <li class="pricing-item"><span>✓</span> Acesso à coleção</li>
           </ul>
 
-          <a href="https://pay.lowify.com.br/checkout.php?product_id=EPd7rc" id="btn-essential-plan" data-checkout="https://pay.lowify.com.br/checkout.php?product_id=EPd7rc" class="btn-outline">
-            QUERO MINHA COLEÇÃO
+          <a href="#oferta" id="btn-essential-plan" class="btn-outline">
+            ESCOLHER PLANO ESSENCIAL
           </a>
         </div>
 
-        <!-- PLANO COMPLETO (R$ 19,90) -->
+        <!-- PLANO COMPLETO (R$ 19,90) -> Direct Checkout Link -->
         <div class="pricing-card-clean popular">
           <div class="popular-badge-simple">⭐ MAIS POPULAR</div>
 
@@ -476,45 +476,69 @@
     </div>
   </section>
 
-  <!-- CTA 3 FINAL SECTION BEFORE FOOTER -->
+  <!-- CTA 3 FINAL SECTION BEFORE FOOTER -> Smooth Scroll to #oferta -->
   <section class="final-cta-section">
     <div class="container">
       <div class="final-cta-box">
         <h2 class="final-title">Algumas músicas nunca envelhecem.</h2>
         <p class="final-text">Reviva os sons que fizeram parte da sua história.</p>
-        <a href="https://pay.lowify.com.br/go.php?offer=wo5eh3q" data-checkout="https://pay.lowify.com.br/go.php?offer=wo5eh3q" class="btn-gold">
+        <a href="#oferta" class="btn-gold">
           QUERO MINHA COLEÇÃO DE ROCK
         </a>
       </div>
     </div>
   </section>
 
-  <!-- POPUP DE RECUPERAÇÃO DE OFERTA (DOWNSELL / UPGRADE POPUP) -->
+  <!-- POPUP DE DECISÃO DE UPGRADE (AO CLICAR NO PLANO ESSENCIAL R$ 9,90) -->
   <div class="popup-backdrop" id="recovery-popup">
-    <div class="popup-card">
+    <div class="popup-card popup-upgrade-card">
       <button class="popup-close-btn" id="close-popup-btn">&times;</button>
       
-      <span class="popup-tag">🔥 CONDIÇÃO EXCLUSIVA DE HOJE</span>
-      <h3 class="popup-title">ESPERE! PREPARAMOS UMA CONDIÇÃO ESPECIAL PARA VOCÊ</h3>
+      <span class="popup-tag">🎁 OPORTUNIDADE ESPECIAL DE HOJE</span>
+      <h3 class="popup-title">ESPERE! ENCONTRAMOS UMA CONDIÇÃO ESPECIAL PARA VOCÊ</h3>
       
-      <p class="popup-subtext">Você estava escolhendo a coleção essencial, mas liberamos uma condição exclusiva para levar a coleção completa.</p>
+      <p class="popup-subtext">Você selecionou a coleção essencial, mas liberamos uma condição especial para você ter acesso à experiência completa do Rock Classics.</p>
       
-      <div class="popup-offer-box">
-        <div class="popup-offer-name">ROCK CLASSICS COMPLETO</div>
-        <div class="popup-offer-prices">
-          <span class="popup-old-price">De R$ 19,90</span>
-          <span class="popup-new-price">R$ 14,90</span>
+      <!-- COMPARAÇÃO DE PLANOS -->
+      <div class="upgrade-comparison-grid">
+        
+        <!-- SUA ESCOLHA: ESSENCIAL -->
+        <div class="upgrade-col choice-col">
+          <span class="col-header-tag">SUA ESCOLHA</span>
+          <h4 class="upgrade-col-name">Coleção Essencial</h4>
+          <div class="upgrade-price-tag">R$ 9,90</div>
+          <ul class="upgrade-check-list">
+            <li><span>✓</span> +10.000 músicas de rock</li>
+            <li><span>✓</span> Acesso imediato</li>
+            <li><span>✓</span> Pagamento único</li>
+          </ul>
         </div>
-        <p class="popup-offer-desc">Leve todas as coleções, bônus especiais e tenha a experiência completa do Rock.</p>
+
+        <!-- OFERTA ESPECIAL: COMPLETO POR 14,90 -->
+        <div class="upgrade-col offer-col">
+          <span class="col-header-tag gold-tag">⭐ OFERTA ESPECIAL</span>
+          <h4 class="upgrade-col-name text-gold">Rock Classics Completo</h4>
+          <div class="upgrade-price-box">
+            <span class="old-price">De R$ 19,90</span>
+            <span class="new-price">Por R$ 14,90</span>
+          </div>
+          <ul class="upgrade-check-list highlight-list">
+            <li><span>✓</span> Coleção completa</li>
+            <li><span>✓</span> Bônus exclusivos</li>
+            <li><span>✓</span> Mais conteúdos</li>
+            <li><span>✓</span> Melhor custo-benefício</li>
+          </ul>
+        </div>
+
       </div>
 
       <div class="popup-actions">
-        <a href="https://pay.lowify.com.br/go.php?offer=0h7jxv9" data-checkout="https://pay.lowify.com.br/go.php?offer=0h7jxv9" class="btn-gold">
-          QUERO APROVEITAR ESSA OFERTA
+        <a href="https://pay.lowify.com.br/go.php?offer=0h7jxv9" data-checkout="https://pay.lowify.com.br/go.php?offer=0h7jxv9" class="btn-gold btn-upgrade-main">
+          QUERO APROVEITAR R$14,90
         </a>
-        <button class="popup-secondary-link" id="secondary-popup-btn">
-          Continuar com minha escolha
-        </button>
+        <a href="https://pay.lowify.com.br/checkout.php?product_id=EPd7rc" data-checkout="https://pay.lowify.com.br/checkout.php?product_id=EPd7rc" class="popup-secondary-link" id="secondary-popup-btn">
+          CONTINUAR COM PLANO DE R$9,90
+        </a>
       </div>
     </div>
   </div>
@@ -528,7 +552,7 @@
         <p style="color:#fff; background:rgba(0,0,0,0.7); padding:1rem; border-radius:8px;">📼 Vídeo comemorativo nostálgico</p>
       </div>
       <div style="margin-top:1.5rem;">
-        <a href="https://pay.lowify.com.br/go.php?offer=wo5eh3q" data-checkout="https://pay.lowify.com.br/go.php?offer=wo5eh3q" class="btn-gold">QUERO MINHA COLEÇÃO DE ROCK</a>
+        <a href="#oferta" onclick="document.getElementById('video-modal-clean').style.display='none';" class="btn-gold">QUERO MINHA COLEÇÃO DE ROCK</a>
       </div>
     </div>
   </div>
